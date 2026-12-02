@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITZONE — Dashboard Inicio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A3E635',
+        'on-primary': '#0E1012',
+        'primary-soft': '#1E2B12',
+        'on-primary-soft': '#CCFF80',
+        'secondary': '#38BDF8',
+        'on-secondary': '#082F49',
+        'background': '#0E1012',
+        'on-background': '#F3F4F6',
+        'surface': '#171A1F',
+        'surface-container-low': '#1C2026',
+        'surface-container': '#1F2329',
+        'surface-container-high': '#2A2F37',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'outline': '#6B7280',
+        'outline-variant': '#2E343D',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24">
+
+    <!-- Top Header: Personalized Greeting -->
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between bg-surface border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBa2Hw__JFYQnwz2Vbn2670-5QowUewwkKAhvYuBnDMootTk6v0rKhk-Ssak6oF8eMb4RtZ5U0bNZ8ru1CKqkzhwCjPY2el82iCSMtxH5pycH49oC2YKL22DSGsg0zCYmOC76ndZDLZD_nBI8yTcMUyH_3MDV-Pipbwrk-pcHmBcEU3d-GyQC-7uUvUcKETsXOdIFq7vur6gu1trpUtbLdLFJ84Mmw70aktKhqal6m8vpSlSx1JDwyUyY-b33SMEA" alt="Mateo Silva" class="w-11 h-11 rounded-full object-cover border-2 border-primary">
+        <div class="flex flex-col">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Bienvenido de nuevo</span>
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Hola, Mateo Silva</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-primary-soft text-on-primary-soft">
+          <span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">local_fire_department</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">5 días</span>
+        </span>
+        <button id="btn-notif" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="px-page-margin pt-gutter-xl flex flex-col gap-section">
+
+      <!-- Current Membership Card -->
+      <section aria-label="Membresía actual" class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">workspace_premium</span>
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Membresía FITZONE Pro</span>
+          </div>
+          <span data-component-id="badge-lime" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Activa</span>
+          </span>
+        </div>
+
+        <div class="flex items-baseline justify-between">
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">18 días restantes</p>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Vence: 19 Dic 2026</span>
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+          <div class="h-full w-3/5 rounded-full bg-primary"></div>
+        </div>
+      </section>
+
+      <!-- Workout of the Day -->
+      <section aria-label="Entrenamiento del día" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Entrenamiento de hoy</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Día 4 · Fuerza</span>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface border border-outline-variant overflow-hidden">
+          <div class="relative h-40 bg-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsNwUhlM39HBV1sw25sRf3Yne4Dn9I8wLhER6-R9PTdZowDcJ1JXM_iaU81PAkU73QoNYkwYq0VmsM4we-_w12ow09E2BN0iI47p9HsjpCUv2ra-FhHZFIEGobAQjDVWR6LFmwosnMv1tMrmz9Bpvc00WjqILxHcx-dXIZ8XAhTNs4uHDVqCbvEmEolmEMXOWxRpWv-ghkH2yOhE3aB0hExVF_l0LHCIiUl67fLJdXY1En08Pk2EVRAWxNhkaEjQ" alt="Fuerza Tren Superior en FITZONE" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+              <div>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Fuerza Tren Superior</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">45 min · 6 ejercicios · ~420 kcal</p>
+              </div>
+            </div>
+          </div>
+          <footer class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Pecho, espalda y hombros</span>
+            <a href="rutinas.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs px-5 py-2.5 rounded bg-primary text-on-primary hover:opacity-90 active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Iniciar rutina</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Key Metrics: Calories & Training Time -->
+      <section aria-label="Resumen de actividad" class="grid grid-cols-2 gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Calorías semana</span>
+            <span class="material-symbols-outlined text-[20px] text-primary">local_fire_department</span>
+          </div>
+          <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">2,480</p>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-primary">+12% vs semana ant.</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Tiempo activo</span>
+            <span class="material-symbols-outlined text-[20px] text-secondary">schedule</span>
+          </div>
+          <p data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">4h 35m</p>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">5 sesiones completadas</span>
+        </article>
+      </section>
+
+      <!-- Weekly Activity Summary Chart -->
+      <section aria-label="Actividad semanal" class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Actividad semanal</h2>
+          <span id="week-day-detail" data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">Jue: 540 kcal</span>
+        </div>
+
+        <div id="weekly-bars" class="grid grid-cols-7 items-end gap-gutter-sm h-28 pt-2">
+          <!-- Interactive bars rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section aria-label="Accesos rápidos" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Accesos rápidos</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button type="button" data-quick="Registrar peso" class="quick-btn rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary">monitor_weight</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Registrar peso</span>
+          </button>
+          <button type="button" data-quick="Reservar clase" class="quick-btn rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary">event_available</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Reservar clase</span>
+          </button>
+          <a href="rutinas.html" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary">timer</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Temporizador</span>
+          </a>
+          <button type="button" data-quick="Pase QR de acceso" class="quick-btn rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-primary">qr_code_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Mi QR</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Feedback -->
+    <div id="fit-toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-primary text-on-primary shadow-lg">
+      <span id="fit-toast-text" data-design-text-token="label-md" class="font-label text-label-md"></span>
+    </div>
+
+    <!-- Bottom Navigation (5 options) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-outline-variant px-2 py-2 grid grid-cols-5 items-center">
+      <a href="FitZoneInicio.html" class="flex flex-col items-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Inicio</span>
+      </a>
+      <a href="rutinas.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]">fitness_center</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Rutinas</span>
+      </a>
+      <button type="button" data-quick="Progreso" class="quick-btn flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]">monitoring</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Progreso</span>
+      </button>
+      <button type="button" data-quick="Clases" class="quick-btn flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Clases</span>
+      </button>
+      <button type="button" data-quick="Perfil" class="quick-btn flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var days = [
+        { label: 'L', name: 'Lun', kcal: 380, pct: 58 },
+        { label: 'M', name: 'Mar', kcal: 460, pct: 70 },
+        { label: 'X', name: 'Mié', kcal: 320, pct: 48 },
+        { label: 'J', name: 'Jue', kcal: 540, pct: 85 },
+        { label: 'V', name: 'Vie', kcal: 490, pct: 76 },
+        { label: 'S', name: 'Sáb', kcal: 290, pct: 44 },
+        { label: 'D', name: 'Dom', kcal: 0, pct: 12 }
+      ];
+      var activeIdx = 3;
+      var barsWrap = document.getElementById('weekly-bars');
+      var detailEl = document.getElementById('week-day-detail');
+
+      function renderBars() {
+        barsWrap.innerHTML = '';
+        days.forEach(function (d, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flex flex-col items-center justify-end gap-1.5 h-full';
+          var isAct = idx === activeIdx;
+          btn.innerHTML =
+            '<div class="w-full rounded-sm ' + (isAct ? 'bg-primary' : 'bg-surface-container-high') + '" style="height: ' + d.pct + '%;"></div>' +
+            '<span class="font-label text-label-md ' + (isAct ? 'text-primary' : 'text-on-surface-variant') + '">' + d.label + '</span>';
+          btn.addEventListener('click', function () {
+            activeIdx = idx;
+            detailEl.textContent = d.name + ': ' + d.kcal + ' kcal';
+            renderBars();
+          });
+          barsWrap.appendChild(btn);
+        });
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('fit-toast');
+        document.getElementById('fit-toast-text').textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2200);
+      }
+
+      document.querySelectorAll('.quick-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast(btn.getAttribute('data-quick') + ' disponible en el siguiente bloque');
+        });
+      });
+
+      document.getElementById('btn-notif').addEventListener('click', function () {
+        showToast('Sin notificaciones nuevas');
+      });
+
+      renderBars();
+    })();
+  </script>
+
+
+</body></html>
