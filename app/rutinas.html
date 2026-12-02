@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITZONE — Rutinas y Temporizador</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A3E635',
+        'on-primary': '#0E1012',
+        'primary-soft': '#1E2B12',
+        'on-primary-soft': '#CCFF80',
+        'secondary': '#38BDF8',
+        'on-secondary': '#082F49',
+        'background': '#0E1012',
+        'on-background': '#F3F4F6',
+        'surface': '#171A1F',
+        'surface-container-low': '#1C2026',
+        'surface-container': '#1F2329',
+        'surface-container-high': '#2A2F37',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'outline': '#6B7280',
+        'outline-variant': '#2E343D',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#1F1300',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'headline': ['"Sofia Sans Condensed"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@600;700&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24">
+
+    <!-- Top Header -->
+    <header class="px-page-margin pt-6 pb-4 flex items-center justify-between bg-surface border-b border-outline-variant">
+      <div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary">SESIÓN ACTIVA</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Rutinas de entrenamiento</h1>
+      </div>
+      <span id="session-progress-badge" data-component-id="badge-lime" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-on-primary-soft">
+        <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1 / 4 listos</span>
+      </span>
+    </header>
+
+    <main class="px-page-margin pt-gutter-xl flex flex-col gap-section">
+
+      <!-- Functional Rest Timer -->
+      <section aria-label="Temporizador de descanso" class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary">timer</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Temporizador de descanso</h2>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-preset="45" class="preset-btn px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md">45s</button>
+            <button type="button" data-preset="60" class="preset-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">60s</button>
+            <button type="button" data-preset="90" class="preset-btn px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md">90s</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-surface-container rounded p-gutter-md">
+          <span id="timer-display" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">01:00</span>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="timer-reset" type="button" aria-label="Reiniciar temporizador" class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center hover:opacity-90">
+              <span class="material-symbols-outlined text-[20px]">replay</span>
+            </button>
+            <button id="timer-toggle" type="button" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded bg-primary text-on-primary hover:opacity-90">
+              <span id="timer-icon" class="material-symbols-outlined text-[18px]">play_arrow</span>
+              <span id="timer-label" data-design-text-token="label-lg" class="font-label text-label-lg">Iniciar</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Muscle Group Filters -->
+      <section aria-label="Grupos musculares" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Grupos musculares</h2>
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+          <button type="button" data-group="all" class="group-pill shrink-0 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Todos</button>
+          <button type="button" data-group="Pecho" class="group-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md">Pecho</button>
+          <button type="button" data-group="Pierna" class="group-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md">Pierna</button>
+          <button type="button" data-group="Espalda" class="group-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md">Espalda</button>
+          <button type="button" data-group="HIIT" class="group-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md">HIIT</button>
+        </div>
+      </section>
+
+      <!-- Exercises List -->
+      <section aria-label="Ejercicios de la rutina" class="flex flex-col gap-gutter-md">
+        <div id="exercises-list" class="flex flex-col gap-gutter-md">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Workout History -->
+      <section aria-label="Historial reciente" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Historial reciente</h2>
+        <div class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex items-center justify-between">
+          <div>
+            <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Pierna &amp; Core</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Ayer · 52 min · 480 kcal</p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs text-success font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+            <span>Completada</span>
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (5 options - exact parity with FitZoneInicio) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-outline-variant px-2 py-2 grid grid-cols-5 items-center">
+      <a href="inicio.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Inicio</span>
+      </a>
+      <a href="FitZoneRutinas.html" class="flex flex-col items-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">fitness_center</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Rutinas</span>
+      </a>
+      <button type="button" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]">monitoring</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Progreso</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Clases</span>
+      </button>
+      <button type="button" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="e8dfc4a5402722d2===../../images/fitzone_ex_bench.jpg|||1232737977e65a1e===../../images/fitzone_ex_squat.jpg|||4fa8a11f2e23d236===../../images/fitzone_ex_row.jpg|||43529dfe9f9ff79e===../../images/fitzone_ex_hiit.jpg">
+    (function () {
+      var exercises = [
+        { id: 1, name: 'Press de banca con barra', group: 'Pecho', sets: '4 × 10', rest: '60s', image: 'https://lh3.googleusercontent.com/aida/ALJJyrBV7QFWpZ4_xcFOB2tm_e96RkWRzOmhprMpT0cwFG8fS4rBug7AFAuZfFDAzS8RmMETbkYidKk_Nr8Ki_1wpHC3zKzp1jm3KrgKWmKqXO4OnZG02rP4KsljQorCBMmNe1EIuR_Cq69YIBI2nVfeZyh-ROUq9NroikPMdWdfgOphMhbHimsdJN2c5FE7-ACAzLSJ1y5RYdQWDW3MJQS8PUomQi_XO0ww8Qjca5d5PP8ijtELIQ_oqdv4uTGQ', done: true },
+        { id: 2, name: 'Sentadilla trasera', group: 'Pierna', sets: '4 × 8', rest: '90s', image: 'https://lh3.googleusercontent.com/aida/ALJJyrAbg-e_T5tm1HeH7zjeRuDHgZMnItSp0hHcni0JUfTes5hTD2MCO8cBdFWuO6WOwjTl0vEEewDxmcVACQ_rSqLprdwBd9kUKaBZ3CENn7dajXL5CYCly4fQO_qVQZzdpmyX8V7ppbrvLAYMHsoCJnYqleVUzNYCHoeeZoVw1YaSwX3cisOIJeWOJ9H2uJTvU8q6P-_YZBhEX54P8rduVzR6Uf-T2VLWjs3sDDSNoG5BC1T-YQfqUjEGrt77', done: false },
+        { id: 3, name: 'Remo con mancuerna', group: 'Espalda', sets: '3 × 12', rest: '60s', image: 'https://lh3.googleusercontent.com/aida/ALJJyrC8-weP-Eg2kg4lvpsGc49G89C626sztLJQmJcBFlYGv1lNZ9Pbxn_6mjtAjrdo-1XYrYRP9YsnUTZ7nNZeg2dU056NPY40ynVrGEuIljQc31TAicwRsQnxT5otWyJG3uXoL95q1v24cT2LKBs7CHoX3AhfDmqpevHcf4ozm_jj1_zA-cfQvwWxxcrq-DT2fPzhjdy41bzCqe1XzWsXL2vXSMZMTZjXVcNAh8aCGPjDn-LPfJL1sm81Pw', done: false },
+        { id: 4, name: 'Battle Ropes Intervalos', group: 'HIIT', sets: '5 × 30s', rest: '45s', image: 'https://lh3.googleusercontent.com/aida/ALJJyrCa2TlC1Q5xioPXhpcBwnv0pwx5aYIcy_C4JNhNvE0OB_2vC7UyQWvxq_pXiJiJp1jxWon4Xb6O8WSIPiXtpERMYHXAuHygRFACwZrUN5rpLAbpndNxDm5ppJ1_-PIcXjkxEQ7b_SQCoRtc7yf1ElZa7WuR2IWPnC-rmXQaX3kf4kwI7Ai3n_2XdUyho6pZn4s1dcR1QVlYvaiGlIdd1HBxY27uh5JU9-o3fb99jbWiNCjc8iaAN00oeLU', done: false }
+      ];
+
+      var activeGroup = 'all';
+      var secondsLeft = 60;
+      var presetSeconds = 60;
+      var intervalId = null;
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function updateTimerUI() {
+        document.getElementById('timer-display').textContent = formatTime(secondsLeft);
+      }
+
+      document.getElementById('timer-toggle').addEventListener('click', function () {
+        var icon = document.getElementById('timer-icon');
+        var label = document.getElementById('timer-label');
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+          icon.textContent = 'play_arrow';
+          label.textContent = 'Iniciar';
+        } else {
+          icon.textContent = 'pause';
+          label.textContent = 'Pausar';
+          intervalId = setInterval(function () {
+            if (secondsLeft > 0) {
+              secondsLeft -= 1;
+              updateTimerUI();
+            } else {
+              clearInterval(intervalId);
+              intervalId = null;
+              icon.textContent = 'play_arrow';
+              label.textContent = 'Iniciar';
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('timer-reset').addEventListener('click', function () {
+        clearInterval(intervalId);
+        intervalId = null;
+        secondsLeft = presetSeconds;
+        document.getElementById('timer-icon').textContent = 'play_arrow';
+        document.getElementById('timer-label').textContent = 'Iniciar';
+        updateTimerUI();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          presetSeconds = Number(btn.getAttribute('data-preset'));
+          secondsLeft = presetSeconds;
+          clearInterval(intervalId);
+          intervalId = null;
+          document.getElementById('timer-icon').textContent = 'play_arrow';
+          document.getElementById('timer-label').textContent = 'Iniciar';
+          document.querySelectorAll('.preset-btn').forEach(function (b) {
+            b.className = 'preset-btn px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md';
+          });
+          btn.className = 'preset-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-md';
+          updateTimerUI();
+        });
+      });
+
+      function renderExercises() {
+        var list = document.getElementById('exercises-list');
+        var doneCount = exercises.filter(function (e) { return e.done; }).length;
+        document.querySelector('#session-progress-badge span').textContent = doneCount + ' / ' + exercises.length + ' listos';
+
+        var filtered = exercises.filter(function (e) {
+          return activeGroup === 'all' || e.group === activeGroup;
+        });
+
+        list.innerHTML = '';
+        filtered.forEach(function (ex) {
+          var item = document.createElement('article');
+          item.className = 'rounded-lg bg-surface border border-outline-variant p-gutter-md flex items-center gap-gutter-md';
+          item.innerHTML =
+            '<img src="' + ex.image + '" alt="' + ex.name + '" class="w-16 h-16 rounded object-cover shrink-0" />' +
+            '<div class="flex-1 min-w-0 flex flex-col gap-0.5">' +
+              '<span class="font-label text-label-md text-primary">' + ex.group + '</span>' +
+              '<h3 class="font-headline text-title-lg text-on-surface truncate ' + (ex.done ? 'line-through text-on-surface-variant' : '') + '">' + ex.name + '</h3>' +
+              '<p class="font-body text-body-md text-on-surface-variant tabular-nums">' + ex.sets + ' · Descanso ' + ex.rest + '</p>' +
+            '</div>' +
+            '<button type="button" data-ex-id="' + ex.id + '" aria-label="Marcar completado" class="ex-toggle w-9 h-9 rounded-full flex items-center justify-center shrink-0 ' + (ex.done ? 'bg-primary text-on-primary' : 'bg-surface-container border border-outline-variant text-on-surface-variant') + '">' +
+              '<span class="material-symbols-outlined text-[20px]">' + (ex.done ? 'check' : 'radio_button_unchecked') + '</span>' +
+            '</button>';
+          list.appendChild(item);
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.ex-toggle');
+        if (btn) {
+          var id = Number(btn.getAttribute('data-ex-id'));
+          exercises = exercises.map(function (ex) {
+            if (ex.id === id) ex.done = !ex.done;
+            return ex;
+          });
+          renderExercises();
+        }
+      });
+
+      document.querySelectorAll('.group-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeGroup = pill.getAttribute('data-group');
+          document.querySelectorAll('.group-pill').forEach(function (p) {
+            p.className = 'group-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-md';
+          });
+          pill.className = 'group-pill shrink-0 px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md';
+          renderExercises();
+        });
+      });
+
+      updateTimerUI();
+      renderExercises();
+    })();
+  </script>
+
+
+</body></html>
